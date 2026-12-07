@@ -2,93 +2,174 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>South East Economic Monitor Archive</title>
   <style>
+    :root {
+      --bg: #0e0f12;
+      --text: #f4f5f6;
+      --muted: #9aa0a6;
+      --faint: #6b7076;
+      --accent: #66ccff;
+      --line: rgba(255, 255, 255, 0.09);
+      --row-hover: rgba(255, 255, 255, 0.045);
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: sans-serif;
-      max-width: 800px;
-      margin: 3em auto;
-      padding: 0 1em;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 4.5em 1.25em 3em;
       line-height: 1.6;
-      background-color: #111;
-      color: #f9f9f9;
+      background-color: var(--bg);
+      color: var(--text);
       text-align: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img.logo {
+      max-width: 170px;
+      margin-bottom: 1.75em;
     }
 
     h1 {
       font-size: 2em;
-      margin-bottom: 0.3em;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin: 0 0 0.35em;
     }
 
-    p {
+    .subtitle {
       font-style: italic;
-      color: #ccc;
-      margin-bottom: 2em;
+      color: var(--muted);
+      margin: 0 0 3em;
     }
 
     ul {
       list-style: none;
       padding: 0;
-      text-align: left;
       margin: 0 auto;
-      max-width: 400px;
+      max-width: 440px;
+      text-align: left;
+      border-top: 1px solid var(--line);
     }
 
-    li {
-      margin: 0.8em 0;
-      font-size: 1.1em;
-    }
+    li { margin: 0; }
 
-    a {
-      color: #66ccff;
+    li a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1em;
+      padding: 0.95em 0.5em;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
       text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    a:hover {
-      text-decoration: underline;
+    li a:hover,
+    li a:focus-visible {
+      background-color: var(--row-hover);
+      outline: none;
     }
 
-    img.logo {
-      max-width: 200px;
-      margin-bottom: 1.5em;
+    .year {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    li a:hover .year,
+    li a:focus-visible .year { color: var(--accent); }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8em;
+      color: var(--faint);
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .dl { text-transform: uppercase; transition: color 0.15s ease; }
+    li a:hover .dl,
+    li a:focus-visible .dl { color: var(--accent); }
+
+    .latest {
+      text-transform: uppercase;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 0.15em 0.6em;
+      line-height: 1;
     }
 
     footer {
-      text-align: center;
-      font-size: 0.9em;
-      margin-top: 4em;
-      color: #777;
+      margin-top: 3.5em;
+      padding-top: 1.75em;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--faint);
+    }
+
+    footer p { margin: 0.4em 0; font-style: normal; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
   <img src="SENSERlogo.jpg" alt="SENSER Logo" class="logo">
   <h1>South East Economic Monitor</h1>
-  <p>Annual reports on the economy of Ireland’s South East region</p>
+  <p class="subtitle">Annual reports on the economy of Ireland’s South East region</p>
 
   <ul>
-    <li><a href="SE_Eco_Monitor_2026.pdf">Download the 2026 Monitor</a></li>
-    <li><a href="SE_Eco_Monitor_2025.pdf">Download the 2025 Monitor</a></li>
-    <li><a href="SE_Eco_Monitor_2023.pdf">Download the 2023 Monitor</a></li>
-    <li><a href="SE_Eco_Monitor_2022.pdf">Download the 2022 Monitor</a></li>
-    <li><a href="SE_Eco_Monitor_2021.pdf">Download the 2021 Monitor</a></li>
-    <li><a href="SE_Eco_Monitor_2019.pdf">Download the 2019 Monitor</a></li>
-    <li><a href="SE_Eco_Monitor_2018.pdf">Download the 2018 Monitor</a></li>
-    <li><a href="SE_Eco_Monitor_2017.pdf">Download the 2017 Monitor</a></li>
-    <li><a href="SE_Eco_Monitor_2016.pdf">Download the 2016 Monitor</a></li>
+    <li><a href="SE_Eco_Monitor_2026.pdf">
+      <span class="year">2026</span>
+      <span class="meta"><span class="latest">Latest</span><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
+    <li><a href="SE_Eco_Monitor_2025.pdf">
+      <span class="year">2025</span><span class="meta"><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
+    <li><a href="SE_Eco_Monitor_2023.pdf">
+      <span class="year">2023</span><span class="meta"><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
+    <li><a href="SE_Eco_Monitor_2022.pdf">
+      <span class="year">2022</span><span class="meta"><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
+    <li><a href="SE_Eco_Monitor_2021.pdf">
+      <span class="year">2021</span><span class="meta"><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
+    <li><a href="SE_Eco_Monitor_2019.pdf">
+      <span class="year">2019</span><span class="meta"><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
+    <li><a href="SE_Eco_Monitor_2018.pdf">
+      <span class="year">2018</span><span class="meta"><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
+    <li><a href="SE_Eco_Monitor_2017.pdf">
+      <span class="year">2017</span><span class="meta"><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
+    <li><a href="SE_Eco_Monitor_2016.pdf">
+      <span class="year">2016</span><span class="meta"><span class="dl">PDF&nbsp;↓</span></span>
+    </a></li>
   </ul>
 
-  <footer style="margin-top: 50px; text-align: center; font-size: 0.9em;">
-  <p>&copy; South East Technological University – South East Network for Social and Economic Research</p>
-    <p>&copy; John Casey | Ray Griffin | Cormac O'Keeffe |
-    <a href="https://www.setu.ie/business" target="_blank" style="color: white; text-decoration: underline;">
-      SETU School of Business
-    </a> |
-    <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" style="color: white; text-decoration: underline;">
-      GitHub
-    </a>
-  </p>
-</footer>
-
+  <footer>
+    <p>&copy; South East Technological University &ndash; South East Network for Social and Economic Research</p>
+    <p>John Casey &nbsp;|&nbsp; Ray Griffin &nbsp;|&nbsp; Cormac O’Keeffe</p>
+    <p>
+      <a href="https://www.setu.ie/business" target="_blank" rel="noopener">SETU School of Business</a>
+      &nbsp;|&nbsp;
+      <a href="https://github.com/YOUR-USERNAME/YOUR-REPO" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
 </body>
 </html>
